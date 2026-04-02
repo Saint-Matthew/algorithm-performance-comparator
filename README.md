@@ -4,7 +4,7 @@ This project explores and compares the real-world performance of sorting algorit
 
 ---
 
-## 🚀 Overview
+## Overview
 
 Understanding algorithm efficiency is fundamental in computer science. While time complexity is often taught theoretically, this project demonstrates how different algorithms behave in practice.
 
@@ -12,7 +12,7 @@ The system benchmarks multiple sorting algorithms and visualizes their scalabili
 
 ---
 
-## ⚙️ Features
+## Features
 
 - Implementation of:
   - Bubble Sort (O(n²))
@@ -26,7 +26,7 @@ The system benchmarks multiple sorting algorithms and visualizes their scalabili
 
 ---
 
-## 🧪 Methodology
+## Methodology
 
 - Random datasets are generated for different input sizes
 - Each algorithm is executed multiple times per dataset
@@ -35,7 +35,7 @@ The system benchmarks multiple sorting algorithms and visualizes their scalabili
 
 ---
 
-## 📊 Key Insight
+## Key Insight
 
 The results clearly demonstrate that:
 
@@ -46,14 +46,14 @@ This highlights the practical importance of choosing efficient algorithms in rea
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 - Python
 - Matplotlib
 
 ---
 
-## ▶️ How to Run
+## How to Run
 
 1. Install dependencies:
 
@@ -70,7 +70,7 @@ python main.py
 
 
 
-## 📊 Example Output
+## Example Output
 
 The program generates a line graph showing how each algorithm performs as input size increases. This makes it easy to visually compare the scalability and efficiency of different algorithms.
 
