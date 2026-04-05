@@ -1,44 +1,52 @@
 import matplotlib.pyplot as plt
 from dataset import generate_data
 from algorithms import bubble_sort, insertion_sort, selection_sort, merge_sort, quick_sort
-from benchmark import measure_time
+from benchmark import benchmark_algorithm, save_to_csv
 
 
-def run():
-    algorithms = {
-        "Bubble Sort": bubble_sort,
-        "Insertion Sort": insertion_sort,
-        "Selection Sort": selection_sort,
-        "Merge Sort": merge_sort,
-        "Quick Sort": quick_sort
-    }
+algorithms = {
+    "Bubble Sort": bubble_sort,
+    "Insertion Sort": insertion_sort,
+    "Selection Sort": selection_sort,
+    "Merge Sort": merge_sort,
+    "Quick Sort": quick_sort
+}
 
-    sizes = [100, 500, 1000, 2000]
+sizes = [100, 500, 1000, 2000]
 
-    plt.figure(figsize=(8, 5))
+results = {}
 
-    for name, func in algorithms.items():
-        times = []
+# Run benchmarking
+for name, func in algorithms.items():
+    times = []
 
-        for size in sizes:
-            data = generate_data(size)
-            time_taken = measure_time(func, data)
-            times.append(time_taken)
+    for size in sizes:
+        data = generate_data(size)
+        avg_time = benchmark_algorithm(func, data, runs=5)
+        times.append(avg_time)
 
-        plt.plot(sizes, times, marker='o', label=name)
-
-    plt.title("Algorithm Performance Comparison")
-    plt.xlabel("Input Size")
-    plt.ylabel("Time (seconds)")
-    plt.grid(True)
-    plt.legend()
-    plt.show()
+    results[name] = times
 
 
-if __name__ == "__main__":
-    run()
-    
-# Growth analysis (AI-style insight)
+# Save results (DATA SCIENCE FEEL)
+save_to_csv(results, sizes)
+
+
+# Plot results
+plt.figure(figsize=(8, 5))
+
+for name, times in results.items():
+    plt.plot(sizes, times, marker='o', label=name)
+
+plt.title("Algorithm Performance Comparison")
+plt.xlabel("Input Size")
+plt.ylabel("Time (seconds)")
+plt.grid(True)
+plt.legend()
+plt.show()
+
+
+# 🔥 AI-STYLE INSIGHT SYSTEM
 print("\nGrowth Analysis:")
 
 for name, times in results.items():
@@ -58,6 +66,7 @@ for name, times in results.items():
     else:
         complexity = "Near linear behaviour"
 
-    print(f"{name}: {complexity}")
+    print(f"{name}: {complexity} | Avg growth: {avg_growth:.2f}")
 
+    
     

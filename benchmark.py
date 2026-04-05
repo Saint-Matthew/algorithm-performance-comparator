@@ -1,14 +1,31 @@
 import time
+import csv
 
-import time
+def measure_time(func, data):
+    start = time.perf_counter()
+    func(data.copy())
+    end = time.perf_counter()
+    return end - start
 
-def measure_time(algorithm, data, runs=5):
-    total_time = 0
+
+def benchmark_algorithm(func, data, runs=5):
+    times = []
 
     for _ in range(runs):
-        start = time.time()
-        algorithm(data.copy())
-        end = time.time()
-        total_time += (end - start)
+        t = measure_time(func, data)
+        times.append(t)
 
-    return total_time / runs
+    avg_time = sum(times) / len(times)
+    return avg_time
+
+
+def save_to_csv(results, sizes, filename="results.csv"):
+    with open(filename, mode="w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(["Algorithm", "Input Size", "Time"])
+
+        for name, times in results.items():
+            for size, time_taken in zip(sizes, times):
+                writer.writerow([name, size, time_taken])
+
+                
